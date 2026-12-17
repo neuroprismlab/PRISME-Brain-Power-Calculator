@@ -41,7 +41,7 @@ function rep_cal_function(Params)
 %
     
     %% Check cpp part of code - not necessary for gt
-    if ~Params.ground_truth
+    if strcmp(Params.workflow,'repetitions')
         Params = check_mex_binaries(Params);
     end
 
@@ -91,6 +91,8 @@ function rep_cal_function(Params)
         % RP - stands for Repetition Parameter
        
         RP = Params;
+        % Setup workflow
+        RP.ground_truth = strcmp(Params.workflow, 'ground_truth');
 
         % Specific study mask data (some datasets have masks for each study)
         % The specific mask overrides the generic
@@ -136,7 +138,7 @@ function rep_cal_function(Params)
         % Sets ground truth parameters for gt calculation
         % Future note, avoid this, for clarity, make sure each function returns exactly
         % what is changed - to be fixed
-        if Params.ground_truth
+        if strcmp(Params.workflow,'ground_truth')
             RP = setup_ground_truth_parameters(RP);
         end
        

@@ -28,12 +28,11 @@ function Params = setparams()
 % Author: Fabricio Cravo | Date: March 2025
 
 % Datasets - Commented for easy use
-% Params.data_dir = './data/s_ukb_fc_jjang_fabi.mat';
 Params.data_dir = './data/s_hcp_fc_noble_tasks.mat';
 
 
 % Name of the output directory 
-Params.output = 'exact_tfce_output';
+Params.output = 'test_effect_resampling';
 
 % Save specifications - if NaN output becomes dataset file name
 Params.save_directory = './power_calculator_results/';
@@ -53,8 +52,8 @@ Params.recalculate = false;
 %%% Resampling parameters %%%
 Params.parallel = true; % run stuff sequentially or in parallel
 Params.n_workers = 5; % num parallel workers for parfor, best if # workers = # cores
-Params.n_repetitions = 10;  % 500 recommended
-Params.batch_size = 20;
+Params.n_repetitions = 20;  % 500 recommended
+Params.batch_size = 10;
 
 %% Skip some tests - change ranges or the function
 % Tests to skip accepts functions
@@ -62,7 +61,7 @@ ranges = {[0, 0]};
 Params.tests_to_skip = @(x) any(cellfun(@(r) (x >= r(1)) && (x <= r(2)), ranges));
 
 %% List of subjects per subset
-Params.list_of_nsubset = {20, 80, 200}; 
+Params.list_of_nsubset = {10, 40, 80, 120}; 
 % size of subset is full group size (N=n*2 for two sample t-test or N=n for one-sample)
 
 % Current model (see above design matrix) only designed for t-test
@@ -73,8 +72,7 @@ Params.tthresh_first_level = 3.1;    % t=3.1 corresponds with p=0.005-0.001 (DOF
 Params.pthresh_second_level = 0.05;  % FWER or FDR rate 
 Params.tpr_dthresh = 0; % Threshold for true positives vs negatives
 Params.save_significance_thresh = 0.15;
-Params.all_cluster_stat_types = {'Exact_TFCE_IC_cpp'};
-%Params.all_cluster_stat_types = {'Parametric'};
+Params.all_cluster_stat_types = {'Parametric'};
 
 Params.all_submethods = {'FWER', 'FDR'};                            
 
@@ -91,10 +89,14 @@ Params.test_disable_save = false;
 % The options bellow are deprecated and not used in calculations
 % They do need to be removed
 
+% To avoid bugs and errors 
+Params.workflow = 'repetitions';
+
 % Deprecated options - to be removed soon 
 Params.cluster_size_type = 'Extent'; % 'Intensity' | 'Extent'
 % Directories
 Params.nbs_dir = './NBS1.2';
 Params.other_scripts_dir = './NBS_benchmarking/support_scripts/';
+
 
 end

@@ -53,7 +53,7 @@ addpath(genpath(current_path));
 
 %% Prepare parameters and dataset
 Params = setparams();
-Params.workflows = 'ground_truth';
+Params.workflow = 'ground_truth';
 Params.parallel = false;
 Params.subsample_file_type = 'full_file';
 

@@ -17,7 +17,7 @@ addpath(genpath(current_path));
 %% Get Params
 Params = setparams();
 Params.workflow = 'effect_resamples';
-Params.all_cluster_stat_types = {};
+Params.all_cluster_stat_types = {'Ground_Truth'};
 Params.subsample_file_type = 'full_file';
 
 rep_cal_function(Params);

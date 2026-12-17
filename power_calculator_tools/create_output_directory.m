@@ -30,6 +30,7 @@ function save_directory = create_output_directory(Params)
 
     switch Params.workflow
         
+        % Otherwise assumes repetitions for compatibility reasons
         case 'ground_truth'
             save_directory = [save_directory, '/ground_truth/'];
         case 'effect_resamples'
@@ -37,7 +38,7 @@ function save_directory = create_output_directory(Params)
         case 'repetitions'
             save_directory = [save_directory, '/repetitions/'];   
         otherwise
-            error('Unknown workflow: %s', mode);
+            save_directory = [save_directory, '/repetitions/'];  
 
     end
 
