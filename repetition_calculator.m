@@ -46,7 +46,7 @@ addpath(genpath(current_path));
 
 %% Get Params
 Params = setparams();
-Params.ground_truth = false;
+Params.workflow = 'repetitions';
 
 rep_cal_function(Params);
 

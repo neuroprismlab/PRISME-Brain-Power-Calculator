@@ -47,12 +47,13 @@ vars(strcmp(vars, 'data_matrix')) = [];  % Remove the variable you want to keep 
 clear(vars{:});   % Clear all other variables
 clc;
 
-[current_path, ~, ~] = fileparts(mfilename('fullpath')); % assuming NBS_benchmarking is current folder
+% assuming NBS_benchmarking is current folder
+[current_path, ~, ~] = fileparts(mfilename('fullpath')); 
 addpath(genpath(current_path));
 
 %% Prepare parameters and dataset
 Params = setparams();
-Params.ground_truth = true;
+Params.workflows = 'ground_truth';
 Params.parallel = false;
 Params.subsample_file_type = 'full_file';
 

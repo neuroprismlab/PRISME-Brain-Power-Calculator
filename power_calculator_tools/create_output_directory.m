@@ -26,24 +26,24 @@ function save_directory = create_output_directory(Params)
 
     if ~exist(save_directory, 'dir') % Check if the directory does not exist
         mkdir(save_directory);       % Create the directory
-    end
+    end 
 
-    if ~Params.ground_truth
-    
-        save_directory = [save_directory, '/repetitions/'];
-    
-        if ~exist(save_directory, 'dir') % Check if the directory does not exist
-            mkdir(save_directory);       % Create the directory
-        end
-
-    else
-    
-        save_directory = [save_directory, '/ground_truth/'];
-    
-        if ~exist(save_directory, 'dir') % Check if the directory does not exist
-            mkdir(save_directory);       % Create the directory
-        end
+    switch Params.workflow
         
+        case 'ground_truth'
+            save_directory = [save_directory, '/ground_truth/'];
+        case 'effect_resamples'
+            save_directory = [save_directory, '/effect_resamples/'];
+        case 'repetitions'
+            save_directory = [save_directory, '/repetitions/'];   
+        otherwise
+            error('Unknown workflow: %s', mode);
+
     end
+
+    if ~exist(save_directory, 'dir') % Check if the directory does not exist
+        mkdir(save_directory);       % Create the directory
+    end
+
 
 end
