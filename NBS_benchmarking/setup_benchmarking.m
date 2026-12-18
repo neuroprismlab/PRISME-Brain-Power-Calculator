@@ -123,7 +123,7 @@ UI.mask.ui = RepParams.mask;
 UI.test_stat.ui = RepParams.test_type;
 
 % Ground truth calculations do not require p-values
-UI.ground_truth = RepParams.ground_truth;
+UI.ground_truth = strcmp(RepParams.workflow, 'ground_truth');
 
 %% Set up DIMS
 UI.DIMS.nodes = RepParams.n_nodes;

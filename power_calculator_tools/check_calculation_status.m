@@ -77,8 +77,9 @@ function [existing_repetitions, ids_sampled, meta_data] = check_calculation_stat
     existing_repetitions = struct();
     
     % Resolve file path
+    is_gt = strcmp(RP.workflow, 'ground_truth');
     [existence, file_path] = create_and_check_rep_file(RP.save_directory, RP.output, RP.test_name, ...
-        RP.test_type, RP.n_subs_subset, RP.testing, RP.ground_truth);
+        RP.test_type, RP.n_subs_subset, RP.testing, is_gt);
 
     % Initialize all methods to 0 repetitions
     for i = 1:length(RP.all_full_stat_type_names)

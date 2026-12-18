@@ -46,6 +46,14 @@ function [edge_stats, cluster_stats, pvals_method, pvals_method_neg, method_timi
     edge_stats = GLM_stats.edge_stats;
     cluster_stats = GLM_stats.cluster_stats;
 
+    % Only edge stats are converted to Cohen's D
+    if strcmp(STATS.workflow, 'effect_resamples')
+        edge_stats = convert_edge_stats_to_d( ...
+            edge_stats, ...
+            STATS.test_type ...
+        );
+    end
+
     % Store computed edge and cluster statistics
     pvals_method = struct();
     pvals_method_neg = struct();

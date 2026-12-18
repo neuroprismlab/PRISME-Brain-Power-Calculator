@@ -38,7 +38,7 @@ function ids_sampled = draw_repetition_ids(RP, varargin)
     n_reps = p.Results.n_reps;
 
 
-    if RP.ground_truth
+    if strcmp(RP.workflow, 'ground_truth')
        ids_sampled(:, 1)= 1:RP.n_subs;
        return;
     end

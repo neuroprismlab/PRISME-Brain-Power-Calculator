@@ -12,7 +12,7 @@ function test_check_calculation_status()
     RP.n_subs_subset        = 20;
     RP.n_subs               = 100;
     RP.testing              = 0;
-    RP.ground_truth         = 0;
+    RP.workflow             = 'ground_truth';
     RP.all_full_stat_type_names = methods;
     RP.subsample_file_type  = 'compact_file';
     RP.n_repetitions        = 50;
@@ -20,8 +20,9 @@ function test_check_calculation_status()
     RP.test_disable_save    = 1;
 
     %% Build the expected file path so we can write test data there
+    is_gt = strcmp(RP.workflow, 'ground_truth');
     [~, file_path] = create_and_check_rep_file(RP.save_directory, RP.output, RP.test_name, ...
-        RP.test_type, RP.n_subs_subset, RP.testing, RP.ground_truth);
+        RP.test_type, RP.n_subs_subset, RP.testing, is_gt);
 
     if ~exist(RP.save_directory, 'dir')
         mkdir(RP.save_directory);

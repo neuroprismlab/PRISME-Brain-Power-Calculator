@@ -6,15 +6,16 @@ function create_gt_files(GLM_stats, RP)
     RP.cluster_stat_type = 'ground_truth';
 
     % Generate file names
+    is_gt = strcmp(RP.workflow, 'ground_truth');
     [existence_edge, file_path_edge] = create_and_check_rep_file(RP.save_directory, RP.data_set, RP.test_name, ...
                                                                  RP.test_type, 'Parametric_Bonferroni', 'nobus', RP.n_subs_subset, ...
-                                                                 RP.testing, RP.ground_truth);
+                                                                 RP.testing, is_gt);
     [existence_network, file_path_network] = create_and_check_rep_file(RP.save_directory, RP.data_set, RP.test_name, ...
                                                                        RP.test_type, 'Constrained', 'nobus', RP.n_subs_subset, ...
-                                                                       RP.testing, RP.ground_truth);
+                                                                       RP.testing, is_gt);
     [existence_whole_brain, file_path_whole_brain] = create_and_check_rep_file(RP.save_directory, RP.data_set, RP.test_name, ...
                                                                               RP.test_type, 'Omnibus', 'nobus', RP.n_subs_subset, ...
-                                                                              RP.testing, RP.ground_truth);
+                                                                              RP.testing, is_gt);
 
     % Check if all GT files exist
     if existence_edge && existence_network && existence_whole_brain && RP.recalculate == 0

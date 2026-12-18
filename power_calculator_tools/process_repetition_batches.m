@@ -93,6 +93,7 @@ function process_repetition_batches(X, Y, RP, UI)
         STATS.thresh = RP.tthresh_first_level;
         STATS.alpha = RP.pthresh_second_level;
         STATS.multivariate_group = RP.multivariate_group;
+        STATS.workflow = RP.workflow;
 
         % **Loop through missing repetitions**
         STATSc = parallel.pool.Constant(STATS);

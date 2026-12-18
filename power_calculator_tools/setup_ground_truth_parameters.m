@@ -28,7 +28,7 @@ function RP = setup_ground_truth_parameters(RP)
     RP.full_name_method_map = containers.Map({'Ground_Truth'}, {'Ground_Truth'});
 
     % This is a ground_truth calculation - set flag to true
-    RP.ground_truth = true; 
+    RP.workflow = 'ground_truth'; 
     
     % gt only has one repetition and the subset of subs is equal to all subs
     RP.n_repetitions = 1; 

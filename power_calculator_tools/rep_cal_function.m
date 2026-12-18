@@ -89,10 +89,7 @@ function rep_cal_function(Params)
 
         % Fix RP both tasks
         % RP - stands for Repetition Parameter
-       
         RP = Params;
-        % Setup workflow
-        RP.ground_truth = strcmp(Params.workflow, 'ground_truth');
 
         % Specific study mask data (some datasets have masks for each study)
         % The specific mask overrides the generic

@@ -62,9 +62,14 @@ function meta_data = extract_relevant_meta_data_from_RP(RP)
     meta_data.n_subs_2 = RP.n_subs_2;
     meta_data.observations = RP.observations;
 
+    % Edge stats unit
+    if strcmp(RP.workflow, 'effect_resamples')
+        meta_data.edge_unit = 'd';
+    else
+        meta_data.edge_unit = 't';
+    end
 
     % Testing code
     meta_data.testing_code = RP.testing;
-    
     
 end
