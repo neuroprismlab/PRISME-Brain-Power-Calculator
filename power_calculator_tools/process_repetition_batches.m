@@ -77,6 +77,7 @@ function process_repetition_batches(X, Y, RP, UI)
 
         % Fill with only what workers need
         STATS.n_var = RP.n_var;
+        STATS.n_subs = RP.n_subs_subset;
         STATS.n_perms = RP.n_perms;
         STATS.variable_type = RP.variable_type;
         STATS.nbs_contrast = RP.nbs_contrast;
